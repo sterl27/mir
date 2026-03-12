@@ -1,0 +1,11 @@
+librosa==0.10.1
+numpy
+scipy
+soundfile
+pyloudnorm
+pedalboard
+transformers
+torch
+faiss-cpu
+tqdm
+click
