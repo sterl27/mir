@@ -196,9 +196,47 @@ Or edit `.mcp.json` directly. The key in `.mcp.json` also enables Stitch MCP too
 
 ---
 
-## Musaix Integration
+## Musaix Pro Architecture (Agentic AI Music OS)
 
-This pipeline is the mastering intelligence layer for **Musaix Pro**:
+Musaix Pro is designed as a multi-layered, agentic production pipeline covering ideation → generation → production → mastering → distribution.
+
+### 1) Core Operating Layers
+
+- **Lyric & Prompt Layer**
+  - Persona Engine + Lyric Generator for thematic identity, songwriting direction, and model-ready prompts.
+- **Generation Layer**
+  - Model orchestration for draft and alternate renders (e.g., Suno/Udio workflows).
+- **Ingest & Production Layer**
+  - Stem separation, segmentation, and DAW handoff (including Ableton template-driven sessions).
+- **Analysis Layer (MIR)**
+  - Tempo, key, timbre, spectral profile, dynamics, and structure detection.
+- **Intelligence Layer**
+  - Style Evolution Engine with feedback loops to tune future prompt/model parameters from prior performance outcomes.
+
+### 2) Multi-Agent System
+
+- **Router Agent** — routes work across lyric, generation, MIR, mix/master, and publishing subsystems.
+- **Lyric/Hook Agents** — optimize verse quality and melodic recall.
+- **Beat Analyst Agent** — interprets MIR outputs and proposes structural improvements.
+- **Mix/Master Coaches** — provide adaptive EQ, dynamics, saturation, and loudness strategy guidance.
+- **Recall Agent** — retrieves high-performing historical prompts/tracks from memory stores.
+
+### 3) Data & Storage Infrastructure
+
+- **Supabase (PostgreSQL)** — track metadata, lyrics, sessions, and analytics.
+- **Pinecone (Vector DB)** — CLAP/text embeddings for similarity, retrieval, and RAG-style context.
+- **Object Storage** — source WAVs, stems, exports, and rendered media assets.
+
+### 4) Technical Stack
+
+- **Frontend** — Next.js + Tailwind CSS + shadcn/ui ("Liquid Noir" 2026 visual system).
+- **Backend** — FastAPI services or Next.js route handlers.
+- **Processing** — Python workers (Librosa/Essentia MIR), DSP chain execution, and FFmpeg rendering.
+- **Automation** — YouTube API integration for scheduled publishing and analytics ingestion.
+
+### Where this repository fits
+
+This repository implements the MIR/mastering intelligence layer in that larger architecture:
 
 ```
 Musaix Upload
@@ -207,13 +245,13 @@ MIR Worker (analyze.py)
     ↓
 Embedding Worker (embed.py)
     ↓
-Stitch / Pinecone Vector Search
+Reference Search (search.py + FAISS / Stitch)
     ↓
-AI Mastering Agent (decide.py)
+Mastering Decision Agent (decide.py)
     ↓
-Render Worker (master.py)
+DSP Render Worker (master.py)
     ↓
-Track Library (db.py + Stitch)
+Track History + Sync (db.py + stitch.py)
 ```
 
-The `pipeline.run()` function can be called directly from the Musaix FastAPI backend as a background task.
+`pipeline.run()` can be called directly from the Musaix backend as a background mastering task.
