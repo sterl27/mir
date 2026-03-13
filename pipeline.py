@@ -125,6 +125,7 @@ def run(
         log(f"Saved to DB: {track_id}")
 
     result = {
+        "input_path": input_path,
         "output_path": output_path,
         "track_id": track_id,
         "lufs": lufs,

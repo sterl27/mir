@@ -26,10 +26,7 @@ from typing import Optional
 import urllib.request
 import urllib.error
 
-STITCH_API_KEY = os.environ.get(
-    "STITCH_API_KEY",
-    "AQ.Ab8RN6Ie77M5Qwk9Um2gchhfffe8xV_w4MrugR3d2_T6DSjk9A",
-)
+STITCH_API_KEY = os.environ.get("STITCH_API_KEY", "")
 STITCH_BASE_URL = "https://stitch.googleapis.com"
 
 
@@ -150,7 +147,7 @@ def sync_result_to_stitch(pipeline_result: dict) -> bool:
     try:
         client.push_result(
             track_id=pipeline_result.get("track_id", "unknown"),
-            input_path=pipeline_result.get("output_path", ""),
+            input_path=pipeline_result.get("input_path", ""),
             features=pipeline_result.get("features", {}),
             params=pipeline_result["params"],
             lufs=pipeline_result.get("lufs", 0.0),

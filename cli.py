@@ -60,7 +60,10 @@ def master(input_path, output, target, no_clap, no_store):
 def add_reference(mastered_path, no_clap, params):
     """Add a mastered track to the reference library for future matching."""
     import pipeline
-    params_dict = json.loads(params) if params else None
+    try:
+        params_dict = json.loads(params) if params else None
+    except json.JSONDecodeError as e:
+        raise click.BadParameter(f"Invalid JSON: {e}", param_hint="--params")
     entry_id = pipeline.add_reference(
         mastered_path=mastered_path,
         params_override=params_dict,

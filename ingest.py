@@ -8,7 +8,6 @@ Loads any format (wav, mp3, flac, aiff, ogg) and returns:
 
 import numpy as np
 import librosa
-import soundfile as sf
 from pathlib import Path
 
 SUPPORTED = {".wav", ".mp3", ".flac", ".aiff", ".aif", ".ogg", ".m4a"}

@@ -27,6 +27,7 @@ try:
         HighShelfFilter,
         PeakFilter,
         Compressor,
+        Gain,
         Clipping,
         Limiter,
     )
@@ -123,6 +124,7 @@ def _pedalboard_chain(stereo: np.ndarray, sr: int, p: MasteringParams) -> np.nda
             attack_ms=p.comp_attack_ms,
             release_ms=p.comp_release_ms,
         ),
+        Gain(gain_db=p.comp_makeup_db),
 
         # Soft saturation / analog clip character
         *(

@@ -112,5 +112,5 @@ def _row_to_dict(row: sqlite3.Row) -> dict:
     if d.get("features"):
         d["features"] = json.loads(d["features"])
     if d.get("embedding") and isinstance(d["embedding"], (bytes, bytearray)):
-        d["embedding"] = np.frombuffer(d["embedding"], dtype=np.float32)
+        d["embedding"] = np.frombuffer(d["embedding"], dtype=np.float32).copy()
     return d

@@ -30,8 +30,10 @@ def extract(mono: np.ndarray, sr: int = 22050) -> dict:
     chroma = librosa.feature.chroma_cqt(y=y, sr=sr)
     chroma_sum = np.sum(chroma, axis=1)
     key_index = int(np.argmax(chroma_sum))
-    major_corr = float(np.corrcoef(chroma_sum, np.roll(MAJOR_PROFILE, key_index))[0, 1])
-    minor_corr = float(np.corrcoef(chroma_sum, np.roll(MINOR_PROFILE, key_index))[0, 1])
+    _maj = np.corrcoef(chroma_sum, np.roll(MAJOR_PROFILE, key_index))[0, 1]
+    _min = np.corrcoef(chroma_sum, np.roll(MINOR_PROFILE, key_index))[0, 1]
+    major_corr = float(_maj) if not np.isnan(_maj) else 0.0
+    minor_corr = float(_min) if not np.isnan(_min) else 0.0
     mode = "major" if major_corr > minor_corr else "minor"
     key_name = f"{KEYS[key_index]} {mode}"
 

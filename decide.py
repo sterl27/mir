@@ -11,7 +11,8 @@ Decision logic:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import dataclasses
+from dataclasses import dataclass
 from typing import Optional
 
 
@@ -175,7 +176,7 @@ def _blend(a: MasteringParams, b: MasteringParams, alpha: float) -> MasteringPar
         return va  # non-numeric fields keep a's value
 
     p = MasteringParams()
-    for fld in p.__dataclass_fields__:
+    for fld in (f.name for f in dataclasses.fields(p)):
         va = getattr(a, fld)
         vb = getattr(b, fld)
         setattr(p, fld, lerp(va, vb))

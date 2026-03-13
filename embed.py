@@ -114,7 +114,7 @@ def _clap_embedding(mono: np.ndarray, sr: int) -> np.ndarray:
         audio_48k = mono
 
     inputs = _clap_processor(
-        audios=audio_48k,
+        audios=[audio_48k],
         sampling_rate=48000,
         return_tensors="pt",
     )
